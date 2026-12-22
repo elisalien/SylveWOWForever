@@ -5,6 +5,7 @@
 ## Author: Sylve
 ## Version: 0.6.0-beta
 ## Category: User Interface
+## X-License: MIT (code and pictures), SIL OFL 1.1 (fonts, see Fonts/OFL.txt)
 ## IconTexture: Interface\AddOns\Sylve\Media\Icon.png
 ## OptionalDeps: HealKit, FlareUI, Bartender4, Baganator, FrameWorks, Auctionator, AzerothGPS, BetterFishingForever, DynamicCam, Immersion, ItemQuesterForever, Lueur, Mastercraft, OpenMap, Panorama
 ## SavedVariables: SylveDB

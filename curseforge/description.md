@@ -38,7 +38,7 @@ Everything is on by default. Messages are in English and French.
 
 - This is a beta, for World of Warcraft: Forever only (1.60.1).
 - To report a problem, give the error message and the list of your addons.
-- The font is a modified and renamed Inter, under the SIL Open Font License 1.1.
+- Code and pictures are under the MIT License. The font is a modified and renamed Inter, under the SIL Open Font License 1.1.
 
 ---
 
@@ -79,4 +79,4 @@ Tout est activé par défaut. Les messages sont en anglais et en français.
 
 - C'est une bêta, seulement pour World of Warcraft: Forever (1.60.1).
 - Pour signaler un problème, donne le message d'erreur et la liste de tes addons.
-- La police est une version modifiée et renommée d'Inter, sous licence SIL Open Font License 1.1.
+- Le code et les images sont sous licence MIT. La police est une version modifiée et renommée d'Inter, sous licence SIL Open Font License 1.1.
