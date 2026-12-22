@@ -12,6 +12,7 @@
 
 Core.lua
 Fonts.lua
+Fit.lua
 ManaGlow.lua
 Arabesque.lua
 Bars.lua

@@ -108,6 +108,7 @@ local function apply()
       pcall(t.font.SetFont, t.font, t.file, t.size, t.flags)
     end
   end
+  if ns.refit then pcall(ns.refit) end -- the boxes that are already open were measured with the old letters
   return true
 end
 
@@ -115,7 +116,8 @@ local function start()
   local tries = 0
   local function try()
     tries = tries + 1
-    if not apply() and tries < 240 then C_Timer.After(0.5, try) end
+    -- quickly at first: the fewer boxes open before our letters are there, the better
+    if not apply() and tries < 640 then C_Timer.After(tries < 400 and 0.05 or 0.5, try) end
   end
   try()
 end

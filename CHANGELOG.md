@@ -10,3 +10,5 @@ First public version, for World of Warcraft: Forever.
 - Dresses FlareUI, HealKit, Bartender4, Baganator and Mastercraft if you have them, and other addons that draw with the game's borders.
 - Every part can be turned off: `/sylve font`, `bar`, `windows`, `tooltips`, `addons`, `colors`.
 - Fixed: an error at login stopped the tooltip module halfway. Some tooltips kept the game's border, and the color of the item's rarity was missing.
+- Fixed: the text came out of the yellow help bubbles when the font arrived after them. Help bubbles, tutorials and dialogs now grow with their text.
+- Fixed: the vine did not touch the ring of the game's own portraits. It now lies on the ring, there and with FlareUI and HealKit.

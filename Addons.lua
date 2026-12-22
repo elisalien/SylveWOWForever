@@ -299,7 +299,9 @@ local function flareRing(ring)
     function(art) art:SetAllPoints(ring) end)
 end
 
--- the frames of the game itself: the ring is a part of the plate, so we measure from the face
+-- the frames of the game itself: the ring is a part of the plate, 62.4 units wide, and it stands a little further out
+-- than the face. RING is the size of our picture when its circle has the size of this ring
+local RING, OUT = 124, 0.9
 local function gameRings()
   for name, keys in pairs({ TargetFrame = { "TargetFrameContainer", "Portrait" }, FocusFrame = { "TargetFrameContainer", "Portrait" },
     PlayerFrame = { "PlayerFrameContainer", "PlayerPortrait" } }) do
@@ -307,8 +309,8 @@ local function gameRings()
     local face = box and box[keys[2]]
     if face and not box:IsForbidden() then
       local dragon = box.BossPortraitFrameTexture
-      halo(box, "BACKGROUND", 3, function() return not (dragon and dragon:IsShown()), name == "PlayerFrame", face:GetWidth() * 2.45 end,
-        function(art) art:SetPoint("CENTER", face, "CENTER") end)
+      halo(box, "BACKGROUND", 3, function() return not (dragon and dragon:IsShown()), name == "PlayerFrame", RING end,
+        function(art) art:SetPoint("CENTER", face, "CENTER", name == "PlayerFrame" and -OUT or OUT, 0) end)
     end
   end
 end

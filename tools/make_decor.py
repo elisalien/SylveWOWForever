@@ -122,7 +122,7 @@ def twig():
 
 def halo():
     cv = Canvas(256, 256)
-    o, r = 127.5, 68.5
+    o, r = 127.5, 66.0  # the stem lies on the outer edge of the ring (64.5): no landscape between them
     at = lambda q, d=0.0: np.array([o + (r + d) * math.cos(math.radians(q)), o + (r + d) * math.sin(math.radians(q))])
     vine = np.array([at(q, 1.5 * math.sin(math.radians(q * 6))) for q in np.linspace(22, -112, 300)])
     tail = sprout(whip(1.1, 3.0, 0, 2.2, 1), vine, .985, 9.0)
