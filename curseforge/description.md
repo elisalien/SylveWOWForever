@@ -5,9 +5,9 @@
 
 **An enchanted forest theme for World of Warcraft: Forever.** Night blue windows, thin silver borders, small arabesques where light climbs slowly, and a font that is easier to read.
 
-![The game with Sylve, FlareUI and HealKit](https://raw.githubusercontent.com/elisalien/SylveWOWForever/main/curseforge/images/overview_en.jpg)
+![The interface alone, with Sylve, FlareUI and HealKit](https://raw.githubusercontent.com/elisalien/SylveWOWForever/main/curseforge/images/interface.jpg)
 
-*Real screen, with FlareUI and HealKit. Names and places are hidden.*
+*The interface alone, with FlareUI and HealKit. Assembled from a real screen; the ornaments are the pictures of the addon.*
 
 ## How it works
 
@@ -26,6 +26,10 @@ Smoke drifts in the volutes, and light climbs in the ornaments. Recorded in the 
 ![Light in the vine round a portrait, with HealKit](https://raw.githubusercontent.com/elisalien/SylveWOWForever/main/curseforge/images/anim_portrait.gif)
 
 ## What it changes
+
+![The game with Sylve, FlareUI and HealKit](https://raw.githubusercontent.com/elisalien/SylveWOWForever/main/curseforge/images/overview_en.jpg)
+
+*Real screen, with FlareUI and HealKit. Names and places are hidden.*
 
 - **Windows**: silver border, night sky title and a forest in the background. The parchment of quests and letters stays light, so dark text stays readable.
 - **Tooltips**: night blue, with a border that takes the color of the item's rarity.
@@ -80,9 +84,9 @@ Everything is on by default. Messages are in English and French.
 
 **Un thème de forêt enchantée pour World of Warcraft: Forever.** Fenêtres bleu nuit, fines bordures d'argent, petites arabesques où la lumière monte lentement, et une police plus facile à lire.
 
-![Le jeu avec Sylve, FlareUI et HealKit](https://raw.githubusercontent.com/elisalien/SylveWOWForever/main/curseforge/images/overview_fr.jpg)
+![L'interface seule, avec Sylve, FlareUI et HealKit](https://raw.githubusercontent.com/elisalien/SylveWOWForever/main/curseforge/images/interface.jpg)
 
-*Écran réel, avec FlareUI et HealKit. Les noms et les lieux sont masqués.*
+*L'interface seule, avec FlareUI et HealKit. Assemblée à partir d'un écran réel ; les ornements sont les images de l'addon.*
 
 ## Comment ça marche
 
@@ -91,6 +95,10 @@ Sylve ajoute seulement des images par-dessus le métal du jeu. Il ne déplace, n
 ![Comment ça marche : la fenêtre du jeu, le métal transparent, les images de Sylve](https://raw.githubusercontent.com/elisalien/SylveWOWForever/main/curseforge/images/how_fr.png)
 
 ## Ce qui change
+
+![Le jeu avec Sylve, FlareUI et HealKit](https://raw.githubusercontent.com/elisalien/SylveWOWForever/main/curseforge/images/overview_fr.jpg)
+
+*Écran réel, avec FlareUI et HealKit. Les noms et les lieux sont masqués.*
 
 - **Fenêtres** : bordure d'argent, titre en ciel de nuit et forêt en arrière-plan. Le parchemin des quêtes et des lettres reste clair, pour que le texte foncé reste lisible.
 - **Infobulles** : bleu nuit, avec une bordure à la couleur de rareté de l'objet.

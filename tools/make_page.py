@@ -2,7 +2,7 @@
 
     python tools/make_page.py
 
-overview_*.jpg and the GIFs come from captures/ (the game's own window, kept out of the repository). What tells who
+interface.jpg, overview_*.jpg and the GIFs come from captures/ (the game's own window, kept out of the repository). What tells who
 or where the player is (name, level, place, time, chat tab) is replaced by a few flat colors before anything is saved.
 how_*.png and parts_*.png are drawings, made with the pictures of the addon at one pixel for one pixel.
 """
@@ -88,6 +88,124 @@ def overview(lang):
         number(d, x, y, i + 1)
         text(d, (x + 34, y), s, SKY, 25, False, "lm")
     border(im).convert("RGB").save(os.path.join(OUT, "overview_%s.jpg" % lang), quality=90)
+
+
+# ---------------------------------------------------------------- the interface alone
+
+# The opaque parts are cut out of the capture. The game shows through the ornaments, so these are laid again with the
+# pictures of the addon, at their own places.
+BARS = [(427, 990, 947, 1036), (961, 990, 1481, 1036), (411, 1036, 925, 1078)]
+MENU = [(x, 1041, x + 23, 1071) for x in (931, 956, 981, 1006, 1030, 1055, 1080, 1104, 1129, 1154, 1178)] + [
+    (1203, 1038, 1230, 1077), (1235, 1038, 1273, 1077)] + [(x, 1038, x + 39, 1077) for x in (1278, 1321, 1364, 1407, 1459)]
+BUTTONS = [(1726, 50, 11), (1750, 50, 11), (1785, 46, 12), (1859, 51, 12), (1890, 56, 16), (1718, 102, 12), (1897, 91, 12), (1749, 237, 12)]
+
+
+def disc(shot, x, y, r):
+    """a round piece of the capture, with a soft edge"""
+    box = (x - r - 1, y - r - 1, x + r + 2, y + r + 2)
+    side = 2 * r + 3
+    mask = Image.new("L", (side * 4, side * 4))
+    ImageDraw.Draw(mask).ellipse((4, 4, side * 4 - 5, side * 4 - 5), fill=255)
+    piece = shot.crop(box)
+    piece.putalpha(mask.resize((side, side), Image.LANCZOS))
+    return piece
+
+
+def corners(dst, name, x, y, w, h, out, skip=()):
+    art = load(name)
+    for right in (0, 1):
+        for low in (0, 1):
+            if (right, low) in skip:
+                continue
+            t = art.transpose(Image.FLIP_LEFT_RIGHT) if right else art
+            t = t.transpose(Image.FLIP_TOP_BOTTOM) if low else t
+            put(dst, t, x + (w - art.width + out if right else -out), y + (h - art.height + out if low else -out))
+
+
+def chat(shot):
+    """the border of FlareUI is at 25, 698, 473, 931 of the capture"""
+    im, x, y, w, h = Image.new("RGBA", (500, 290)), 25, 38, 448, 233
+    im.paste((8, 11, 24, 235), (x, y, x + w, y + h))
+    d = ImageDraw.Draw(im)
+    d.line((x, y + 24, x + w, y + 24), fill=(60, 74, 110, 255))
+    d.rectangle((x, y, x + w, y + h), outline=(16, 24, 48, 255))
+    d.rectangle((x + 1, y + 1, x + w - 1, y + h - 1), outline=(110, 134, 178, 255))
+    text(d, (40, 41), "Général", SKY, 15)
+    tools = shot.crop((390, 701, 462, 717)).convert("L").point(lambda v: 0 if v < 70 else min(255, (v - 70) * 3))
+    im.paste((150, 142, 128, 255), (390, 41), tools)
+    corners(im, "DecorCorner", x, y, w, h, 11)
+    bud = load("DecorBud")
+    left = bud.transpose(Image.ROTATE_90).transpose(Image.FLIP_TOP_BOTTOM)
+    put(im, bud.transpose(Image.FLIP_TOP_BOTTOM), x + w // 2 - 32, y + h - 17)
+    put(im, left, x - 15, y + h // 2 - 32)
+    put(im, left.transpose(Image.FLIP_LEFT_RIGHT), x + w - 17, y + h // 2 - 32)
+    put(im, load("DecorMoon"), x + w // 2 - 64, y - 29)
+    return im
+
+
+def portrait(shot):
+    """0, 0 is 225, 405 of the capture"""
+    im = Image.new("RGBA", (250, 146))
+    im.paste(shot.crop((317, 427, 463, 497)), (92, 22))
+    im.alpha_composite(disc(shot, 278, 460, 36), (278 - 37 - 225, 460 - 37 - 405))
+    halo = flip(load("DecorHalo")).resize((142, 142), Image.LANCZOS)
+    put(im, halo, 278 - 71 - 225, 460 - 71 - 405)
+    ImageDraw.Draw(im).ellipse((19, 64, 45, 90), fill=(16, 20, 32, 255), outline=(84, 98, 128, 255))  # the level
+    corners(im, "DecorTwig", 92, 22, 146, 70, 8, ((0, 0), (0, 1)))
+    im.paste(shot.crop((316, 501, 463, 545)), (91, 96))
+    return im
+
+
+def minimap(shot):
+    """0, 0 is 1700, 20 of the capture"""
+    im = Image.new("RGBA", (220, 235))
+    im.paste(shot.crop((1713, 55, 1894, 235)), (13, 35))
+    im.paste(shot.crop((1738, 25, 1762, 39)), (38, 5))
+    for x, y, r in BUTTONS:
+        im.alpha_composite(disc(shot, x, y, r), (x - r - 1 - 1700, y - r - 1 - 20))
+    return im
+
+
+def quests(shot):
+    im = Image.new("RGBA", (228, 64))
+    im.paste(shot.crop((1556, 267, 1782, 295)), (0, 34))
+    put(im, load("DecorMoon"), 1669 - 64 - 1556, 0)
+    return im
+
+
+def interface():
+    w, h, low = 1660, 740, 700
+    im = Image.new("RGBA", (w, h))
+    d = ImageDraw.Draw(im)
+    for y in range(h):
+        k = y / h
+        d.line((0, y, w, y), fill=(int(9 + 7 * k), int(14 + 12 * k), int(32 + 24 * k), 255))
+    raw = Image.open(os.path.join(CAPTURES, "overview.png")).convert("RGBA")
+    shot = hide(raw.copy())
+    # what is hidden gives way to the ground or the color just beside it: the name of the place, a logo that stands
+    # half out of the map, the number of quests
+    for box, x, y in (((1731, 106, 1774, 127), 1731, 127), ((1731, 106, 1748, 127), 1715, 127), ((1735, 196, 1757, 218), 1714, 215),
+                      ((1682, 272, 1712, 291), 1624, 272), ((1682, 272, 1712, 291), 1652, 272)):
+        shot.paste(raw.crop(box), (x, y))
+
+    def big(part, x, y):
+        put(im, part.resize((part.width * 3 // 2, part.height * 3 // 2), Image.LANCZOS), x, y)
+
+    big(chat(shot), 40, 70)
+    big(portrait(shot), 796, 150)
+    big(minimap(shot), 1165, 20)
+    big(quests(shot), 1160, 400)
+    im.paste(shot.crop((1826, 351, 1917, 868)), (1530, 24))
+    dx, dy = w // 2 - (411 + 1498) // 2, low - 1078
+    for t in (cell(load("TrailFx_feerie"), 6), load("Trail_feerie")):
+        put(im, t, 411 + dx - 256 + 17, low - 126)
+        put(im, flip(t), 1498 + dx - 17, low - 126)
+    for box in BARS + MENU:
+        piece = shot.crop(box)
+        mask = Image.new("L", piece.size)
+        ImageDraw.Draw(mask).rounded_rectangle((0, 0, piece.width - 1, piece.height - 1), 3 if box in MENU else 0, fill=255)
+        im.paste(piece, (box[0] + dx, box[1] + dy), mask)
+    im.convert("RGB").save(os.path.join(OUT, "interface.jpg"), quality=93, subsampling=0)
 
 
 # ---------------------------------------------------------------- how it works
@@ -237,6 +355,7 @@ def clip(name, x, y, w, h, seconds, zoom):
 
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
+    interface()
     for lang in ("en", "fr"):
         overview(lang)
         how(lang)
