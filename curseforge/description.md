@@ -34,11 +34,25 @@ Smoke drifts in the volutes, and light climbs in the ornaments. Recorded in the 
 - **Text colors**: yellow, orange and copper become blues. Class colors, red and item rarity colors stay.
 - **Low mana glow**: if you use HealKit, its blue screen edges become moonlit magic.
 
-## Other addons
+## Compatible addons
 
-None is required. Sylve has specific support for FlareUI, HealKit, Bartender4, Baganator and Mastercraft. Many other addons that draw with the game's standard borders change too. Their files and settings are not touched.
+None is required. The files that dress them are already inside Sylve: install Sylve, and the addons you have take the theme by themselves. Sylve does not contain these addons, and does not touch their files or settings.
 
-If MochiKawaii already dresses the windows, Sylve leaves them alone.
+| Addon | What Sylve changes | Files in Sylve |
+| --- | --- | --- |
+| **FlareUI** | action bars, chat, minimap, quest list, unit frames | `Bars.lua`, `Addons.lua`, `Media/Edge-FlareUI-*`, `Media/Decor*` |
+| **HealKit** | party and raid frames, low mana glow | `Addons.lua`, `ManaGlow.lua`, `Media/DecorTwig*`, `Media/Mana*` |
+| **Bartender4** | a silver frame on each button | `Bars.lua`, `Media/Slot_*` |
+| **Baganator** | bags in night blue, ornaments in the corners | `Windows.lua` |
+| **Mastercraft** | its frames and buttons take a silver light | `Addons.lua` |
+
+FlareUI and HealKit are the two on the pictures above, and the most tested.
+
+**Addons with the game's standard borders** follow too, more or less depending on how they are drawn: Auctionator, AzerothGPS, Better Fishing Forever, DynamicCam, FrameWorks, Immersion, ItemQuester Forever, Lueur, OpenMap, Panorama.
+
+**One step by hand, the font:** FlareUI, HealKit and Bartender4 keep the font you chose in them. To use the one of Sylve, pick "Sylve" in their font menus (HealKit: Frames > Text; FlareUI: the Fonts tabs).
+
+**Not together:** MochiKawaii dresses the same windows and tooltips. If it is on, Sylve leaves them to it.
 
 ## Commands
 
@@ -85,11 +99,25 @@ Sylve ajoute seulement des images par-dessus le métal du jeu. Il ne déplace, n
 - **Couleurs du texte** : le jaune, l'orange et le cuivre deviennent des bleus. Les couleurs de classe, le rouge et les couleurs de rareté des objets restent.
 - **Halo de mana basse** : si tu utilises HealKit, ses bords d'écran bleus deviennent une magie lunaire.
 
-## Autres addons
+## Addons compatibles
 
-Aucun n'est obligatoire. Sylve gère spécialement FlareUI, HealKit, Bartender4, Baganator et Mastercraft. Beaucoup d'autres addons qui utilisent les bordures standard du jeu changent aussi. Leurs fichiers et leurs réglages ne sont pas touchés.
+Aucun n'est obligatoire. Les fichiers qui les habillent sont déjà dans Sylve : installe Sylve, et les addons que tu as prennent le thème tout seuls. Sylve ne contient pas ces addons, et ne touche ni à leurs fichiers ni à leurs réglages.
 
-Si MochiKawaii habille déjà les fenêtres, Sylve les laisse tranquilles.
+| Addon | Ce que Sylve change | Fichiers dans Sylve |
+| --- | --- | --- |
+| **FlareUI** | barres d'action, chat, minicarte, liste des quêtes, cadres d'unité | `Bars.lua`, `Addons.lua`, `Media/Edge-FlareUI-*`, `Media/Decor*` |
+| **HealKit** | cadres de groupe et de raid, halo de mana basse | `Addons.lua`, `ManaGlow.lua`, `Media/DecorTwig*`, `Media/Mana*` |
+| **Bartender4** | un cadre d'argent sur chaque bouton | `Bars.lua`, `Media/Slot_*` |
+| **Baganator** | sacs bleu nuit, ornements dans les coins | `Windows.lua` |
+| **Mastercraft** | ses cadres et boutons prennent une lumière d'argent | `Addons.lua` |
+
+FlareUI et HealKit sont les deux des images plus haut, et les plus testés.
+
+**Les addons aux bordures standard du jeu** suivent aussi, plus ou moins selon leur dessin : Auctionator, AzerothGPS, Better Fishing Forever, DynamicCam, FrameWorks, Immersion, ItemQuester Forever, Lueur, OpenMap, Panorama.
+
+**Une étape à la main, la police :** FlareUI, HealKit et Bartender4 gardent la police que tu y as choisie. Pour prendre celle de Sylve, choisis « Sylve » dans leurs menus de police (HealKit : Frames > Text ; FlareUI : les onglets Fonts).
+
+**Pas ensemble :** MochiKawaii habille les mêmes fenêtres et infobulles. S'il est activé, Sylve les lui laisse.
 
 ## Commandes
 
