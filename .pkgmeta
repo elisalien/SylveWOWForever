@@ -6,6 +6,7 @@ manual-changelog:
 
 # Read by the BigWigs packager and by tools/build_zip.py. Files whose name starts with a dot are always left out.
 ignore:
+  - "README*.md"
   - tools
   - Aseprite
   - dist

@@ -4,7 +4,7 @@
 
 interface.jpg, overview_*.jpg and the GIFs come from captures/ (the game's own window, kept out of the repository). What tells who
 or where the player is (name, level, place, time, chat tab) is replaced by a few flat colors before anything is saved.
-how_*.png and parts_*.png are drawings, made with the pictures of the addon at one pixel for one pixel.
+The banner, the windows, the cast bar and the portrait come from make_cards.py. how_*.png and parts_*.png are drawings, made with the pictures of the addon at one pixel for one pixel.
 """
 import os
 import subprocess
@@ -338,7 +338,7 @@ def parts(lang):
 
 # ---------------------------------------------------------------- the real animations: name, x, y, width, height, seconds, zoom
 
-CLIPS = [("anim_bars", 160, 940, 640, 140, 6.4, 1), ("anim_ornaments", 0, 660, 500, 290, 8, 1), ("anim_portrait", 226, 404, 250, 146, 8, 2)]
+CLIPS = [("anim_bars", 160, 940, 640, 140, 6.4, 1), ("anim_ornaments", 0, 660, 500, 290, 8, 1)]
 
 
 def clip(name, x, y, w, h, seconds, zoom):

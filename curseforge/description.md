@@ -5,6 +5,8 @@
 
 **An enchanted forest theme for World of Warcraft: Forever.** Night blue windows, thin silver borders, small arabesques where light climbs slowly, and a font that is easier to read.
 
+![Sylve, interface theme for World of Warcraft: Forever](https://raw.githubusercontent.com/elisalien/SylveWOWForever/main/curseforge/images/banner.jpg)
+
 ![The interface alone, with Sylve, FlareUI and HealKit](https://raw.githubusercontent.com/elisalien/SylveWOWForever/main/curseforge/images/interface.jpg)
 
 *The interface alone, with FlareUI and HealKit. Assembled from a real screen; the ornaments are the pictures of the addon.*
@@ -23,13 +25,21 @@ Smoke drifts in the volutes, and light climbs in the ornaments. Recorded in the 
 
 ![Light in the ornaments of the chat, with FlareUI](https://raw.githubusercontent.com/elisalien/SylveWOWForever/main/curseforge/images/anim_ornaments.gif)
 
-![Light in the vine round a portrait, with HealKit](https://raw.githubusercontent.com/elisalien/SylveWOWForever/main/curseforge/images/anim_portrait.gif)
+The cast bar, and the vine round a portrait. Drawn with the pictures of the addon:
+
+![The cast bar: hearthstone, fishing, bandage](https://raw.githubusercontent.com/elisalien/SylveWOWForever/main/curseforge/images/cast_en.gif)
+
+![Light in the vine round a portrait](https://raw.githubusercontent.com/elisalien/SylveWOWForever/main/curseforge/images/anim_portrait.gif)
 
 ## What it changes
 
 ![The game with Sylve, FlareUI and HealKit](https://raw.githubusercontent.com/elisalien/SylveWOWForever/main/curseforge/images/overview_en.jpg)
 
 *Real screen, with FlareUI and HealKit. Names and places are hidden.*
+
+![Windows and tooltips](https://raw.githubusercontent.com/elisalien/SylveWOWForever/main/curseforge/images/windows_en.jpg)
+
+*Drawing made with the pictures of the addon.*
 
 - **Windows**: silver border, night sky title and a forest in the background. The parchment of quests and letters stays light, so dark text stays readable.
 - **Tooltips**: night blue, with a border that takes the color of the item's rarity.
@@ -76,6 +86,7 @@ Everything is on by default. Messages are in English and French.
 ## Good to know
 
 - This is a beta, for World of Warcraft: Forever only (1.60.1).
+- Source code: [github.com/elisalien/SylveWOWForever](https://github.com/elisalien/SylveWOWForever).
 - To report a problem, give the error message and the list of your addons.
 - Code and pictures are under the MIT License. The font is a modified and renamed Inter, under the SIL Open Font License 1.1.
 
@@ -100,6 +111,10 @@ Sylve ajoute seulement des images par-dessus le métal du jeu. Il ne déplace, n
 ![Le jeu avec Sylve, FlareUI et HealKit](https://raw.githubusercontent.com/elisalien/SylveWOWForever/main/curseforge/images/overview_fr.jpg)
 
 *Écran réel, avec FlareUI et HealKit. Les noms et les lieux sont masqués.*
+
+![Fenêtres et infobulles](https://raw.githubusercontent.com/elisalien/SylveWOWForever/main/curseforge/images/windows_fr.jpg)
+
+*Dessin fait avec les images de l'addon.*
 
 - **Fenêtres** : bordure d'argent, titre en ciel de nuit et forêt en arrière-plan. Le parchemin des quêtes et des lettres reste clair, pour que le texte foncé reste lisible.
 - **Infobulles** : bleu nuit, avec une bordure à la couleur de rareté de l'objet.
@@ -146,5 +161,6 @@ Tout est activé par défaut. Les messages sont en anglais et en français.
 ## Bon à savoir
 
 - C'est une bêta, seulement pour World of Warcraft: Forever (1.60.1).
+- Code source : [github.com/elisalien/SylveWOWForever](https://github.com/elisalien/SylveWOWForever).
 - Pour signaler un problème, donne le message d'erreur et la liste de tes addons.
 - Le code et les images sont sous licence MIT. La police est une version modifiée et renommée d'Inter, sous licence SIL Open Font License 1.1.
