@@ -25,24 +25,27 @@ from make_preview import flip
 ROOT = page.ROOT
 DIST, SHOTS = os.path.join(ROOT, "dist"), os.path.join(ROOT, "captures")
 W, H, FPS, LONG = 1080, 1920, 30, 23.0
-SILVER, SKY, FAE = (226, 236, 255), (171, 215, 255), (108, 214, 244)
+SILVER, SKY = (226, 236, 255), (171, 215, 255)
 
+# plain words only: what the theme changes, and which addons it dresses
 WORDS = {
-    "fr": dict(hook=("Et si ton interface", "devenait une forêt", "enchantée ?"), game=("Capturé en jeu",),
-               bars=("Des volutes d'argent", "où la fumée danse"), box=("Fenêtres bleu nuit,", "police plus lisible"),
-               face=("Une liane de lune", "autour des portraits"), end="Un thème de forêt enchantée",
-               wow="pour World of Warcraft: Forever", soon="Gratuit · Bientôt sur CurseForge", fan="Addon de fan, non affilié à Blizzard",
+    "fr": dict(what="Thème d'interface", wow="pour World of Warcraft: Forever", game="Avec FlareUI et HealKit", bars=("Barres d'action",),
+               box=("Fenêtres", "et infobulles"), face=("Portraits",), addons=("Addons compatibles",), part="Aussi, en partie :",
+               list=(("FlareUI", "barres, chat, minicarte, quêtes, cadres d'unité"), ("HealKit", "cadres de groupe et de raid, mana basse"),
+                     ("Bartender4", "boutons des barres d'action"), ("Baganator", "sacs"), ("Mastercraft", "cadres et boutons")),
                title="Forêt", rows=(("Force", "42"), ("Agilité", "57"), ("Intelligence", "120"), ("Esprit", "96")),
                item=("Bâton du vieux chêne", "Deux mains", "+12 Intelligence")),
-    "en": dict(hook=("What if your interface", "became an enchanted", "forest?"), game=("Captured in the game",),
-               bars=("Silver volutes", "where smoke dances"), box=("Night blue windows,", "an easier font"),
-               face=("A moonlit vine", "around the portraits"), end="An enchanted forest theme",
-               wow="for World of Warcraft: Forever", soon="Free · Soon on CurseForge", fan="Fan-made addon, not affiliated with Blizzard",
+    "en": dict(what="Interface theme", wow="for World of Warcraft: Forever", game="With FlareUI and HealKit", bars=("Action bars",),
+               box=("Windows", "and tooltips"), face=("Portraits",), addons=("Compatible addons",), part="Also, in part:",
+               list=(("FlareUI", "bars, chat, minimap, quests, unit frames"), ("HealKit", "party and raid frames, low mana"),
+                     ("Bartender4", "action bar buttons"), ("Baganator", "bags"), ("Mastercraft", "frames and buttons")),
                title="Forest", rows=(("Strength", "42"), ("Agility", "57"), ("Intellect", "120"), ("Spirit", "96")),
                item=("Old oak staff", "Two-hand", "+12 Intellect")),
 }
+OTHERS = ("Auctionator · AzerothGPS · Better Fishing Forever", "DynamicCam · FrameWorks · Immersion · Lueur", "ItemQuester Forever · OpenMap · Panorama")
 # name, start, end; two scenes share the half second where one becomes the other
-SCENES = [("hook", 0, 3.6), ("game", 3.1, 7.6), ("bars", 7.1, 11.9), ("box", 11.4, 15.6), ("face", 15.1, 18.7), ("end", 18.2, LONG)]
+SCENES = [("hook", 0, 2.9), ("game", 2.4, 6.3), ("bars", 5.8, 10.0), ("box", 9.5, 13.2), ("face", 12.7, 15.4), ("addons", 14.9, 20.2),
+          ("end", 19.7, LONG)]
 
 
 def ease(x):
@@ -250,7 +253,9 @@ def scene_hook(t, w):
     a = ramp(t, -.35, 1.1)  # it opens from the moon to both sides
     half = int(64 * k * a)
     lay(im, whole.crop((64 * k - half, 0, 64 * k + half, 48 * k)), 540 - half, y)
-    lines(im, w["hook"], 800, 84, t + .15)
+    write(im, "Sylve", 790, 190, SILVER, ramp(t, .1, .7))
+    write(im, w["what"], 1060, 64, SKY, ramp(t, .4, 1.0))
+    write(im, w["wow"], 1150, 46, SKY, ramp(t, .4, 1.0), head=False)
     base(im, t, 1330, ramp(t, .1, 1.5))
     flies(im, t)
     return im
@@ -271,7 +276,7 @@ def scene_game(t, w):
     im = im.resize((W, H), Image.LANCZOS, box=(x, 1080 - high, x + wd, 1080))
     lay(im, shade(), 0, 0)
     a = ramp(t, .4, 1.0) * (1 - ramp(t, 2.5, 3.0))  # gone before the portrait comes up to it
-    write(im, w["game"][0], 250, 62, SILVER, a)
+    write(im, w["game"], 250, 62, SILVER, a)
     ornament(im, "DecorBud", 4, "bottom", 540 - 128, 345, t, a)
     flies(im, t + 5, .55)
     return im
@@ -408,6 +413,23 @@ def scene_face(t, w):
     return im
 
 
+def scene_addons(t, w):
+    im = night(t + 14, seal=.3, center=(540, 900), turn=6)
+    lines(im, w["addons"], 270, 84, t)
+    ornament(im, "DecorBud", 4, "bottom", 540 - 128, 390, t + 1, ramp(t, .3, .9))
+    for i, (name, what) in enumerate(w["list"]):
+        a = ramp(t, .5 + .16 * i, 1.0 + .16 * i)
+        y = 560 + 160 * i + 26 * (1 - a)
+        write(im, name, y, 62, SILVER, a)
+        write(im, what, y + 74, 38, SKY, a, head=False)
+    a = ramp(t, 1.5, 2.1)
+    write(im, w["part"], 1400, 38, SILVER, a)
+    for i, s in enumerate(OTHERS):
+        write(im, s, 1456 + 48 * i, 34, SKY, a, head=False)
+    flies(im, t + 20, .7)
+    return im
+
+
 def scene_end(t, w):
     im = night(t + 16, seal=.7, center=(540, 800), turn=7)
     a = ramp(t, .1, .9)
@@ -422,11 +444,8 @@ def scene_end(t, w):
     write(im, "Sylve", 720, 210, SILVER, ramp(t, .35, 1.0))
     b = ramp(t, .7, 1.4)
     ornament(im, "DecorBud", 5, "bottom", 540 - 160, 1000, t + 1, b)
-    write(im, w["end"], 1160 + 20 * (1 - b), 62, SKY, b)
+    write(im, w["what"], 1160 + 20 * (1 - b), 64, SKY, b)
     write(im, w["wow"], 1250 + 20 * (1 - b), 46, SKY, b, head=False)
-    c = ramp(t, 1.3, 1.9)
-    write(im, w["soon"], 1390 + 20 * (1 - c), 52, FAE, c)
-    write(im, w["fan"], 1800, 26, (150, 170, 206), c, head=False)
     base(im, t, 1500, ramp(t, .3, 1.7))
     flies(im, t + 22)
     return im
