@@ -52,6 +52,7 @@ local ATLASES = { "^ui%-frame%-metal", "^ui%-frame%-portraitmetal", "^ui%-frame%
   "^ui%-hud%-unitframe%-.*portraiton$", "^ui%-hud%-unitframe%-.*portraitoff$", "%-portraiton%-vehicle$",
   "^questlog%-frame%-filigree", "^questlog%-frame%-devider", "^questlog_line", "^minimal%-scrollbar",
   "%-portraiton%-classresource$", "^ui%-castingbar%-frame", "^ui%-castingbar%-textbox",
+  "^ui%-castingbar%-background", "^ui%-castingbar%-pip$",
   "%-cornerembellishment", "^talkingheads%-.*background", "^talkingheads%-portraitbg", "^tooltip%-.*nineslice",
   "^_tooltip%-", "^!tooltip%-", "^bag%-border", "^neutral%-nineslice", "^_neutral%-nineslice", "^!neutral%-nineslice" }
 
@@ -467,6 +468,24 @@ local function region(t)
   end
 end
 
+-- a cast bar of the game is a bar and carries its own frame: that one is metal
+local function castParts(...)
+  for i = 1, select("#", ...) do
+    local t = select(i, ...)
+    if not t:IsForbidden() and t:GetObjectType() == "Texture" and not kinds[t] then
+      local name = t:GetAtlas()
+      if type(name) == "string" and not ns.secret(name) and name:lower():find("^ui%-castingbar") then atlas(t, name) end
+    end
+  end
+end
+
+-- the empty part of a bar: a dark grey becomes the night
+function ns.asNight(t)
+  if kinds[t] then return end
+  kinds[t] = "flat"
+  color(t, t:GetVertexColor())
+end
+
 local function regions(...)
   for i = 1, select("#", ...) do
     local t = select(i, ...)
@@ -480,6 +499,11 @@ local function visit(f)
   -- the filling of a bar is its value: life, mana, a spell being cast
   if kind ~= "StatusBar" then regions(f:GetRegions()) end
   if not ns.skins then return end
+  if kind == "StatusBar" then
+    castParts(f:GetRegions())
+    -- the cast bars of FlareUI, on every unit
+    if type(f.Backdrop) == "table" and type(f.Border) == "table" and f.Time and f.Icon and f.bg then ns.castFill(f) end
+  end
   backdrop(f)
   if type(f.trim) == "table" and f.trim.div and f.trim.TR and type(f.content) == "table" and not cells[f] then
     cells[f] = { frame = f }

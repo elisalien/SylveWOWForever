@@ -33,7 +33,6 @@ ignore:
   - "Media/Bar.png"
   - "Media/Branch.png"
   - "Media/EdgeBranch.png"
-  - "Media/Glow.png"
   - "Media/Canopy_*.png"
   - "Media/Crest_*.png"
   - "Media/CrestFx_*.png"

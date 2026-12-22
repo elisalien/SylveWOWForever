@@ -7,6 +7,9 @@ Decor*Fx     three pictures side by side: the light on the first, second and las
              fades them one after the other, so the light seems to climb without any picture being swapped.
 DecorBud     64 x 32    middle of a side; the border runs through y = 21
 DecorTwig    32 x 32    a corner of a small frame (HealKit); the border runs through (9.5, 9.5)
+DecorTip     32 x 40    the left end of a cast bar (the game mirrors it); the border runs through x = 22
+CastFill     256 x 32   the filling of a cast bar, in greys that the game tints with the color of the spell
+CastMist     512 x 32   the smoke that drifts in it, added; it repeats along x
 Edge-Tip, Edge-Dialog   the same for the game's old borders, which most addons use
 Edge-FlareUI-*.tga      the borders that FlareUI draws, same thickness and same place, in greys that the game tints
 """
@@ -120,6 +123,51 @@ def twig():
     return cv, light((32, 32), [w, flip(w)], [[(9.5, 9.5, 3)], [], [(*w[-1], 2), (*flip(w)[-1], 2)]])
 
 
+def tip():
+    """the end of a cast bar: a moonstone on the border, two curls and a leaf that leave it"""
+    cv = Canvas(32, 40)
+    flip = lambda q: np.asarray(q, float) * (1, -1) + (0, 39)
+    x, c = 22.0, 19.5
+    w = reach((x, c - 2), (x - 9, c - 11), 4.0, 1.05, .30, 2.6)
+    for f in (lambda q: np.asarray(q, float), flip):
+        stem(cv, f(w), 1.3, .7, .5)
+        ball(cv, *f(w)[-1], 1.1, "silver")
+    mm.leaf(cv, x - 3, c, 180, 15, 1.9)
+    stone(cv, x, c, 3.0)
+    return cv, light((32, 40), [w, flip(w)], [[(x, c, 4)], [], [(x - 16, c, 2), (*w[-1], 2), (*flip(w)[-1], 2)]])
+
+
+def castfill():
+    """bright under the upper edge, deep at the bottom: a round tube of moonlight"""
+    v = np.linspace(0, 1, 32)[:, None]
+    a = .50 + .50 * np.exp(-((v - .22) / .17) ** 2) - .16 * v + .13 * np.exp(-((v - 1) / .13) ** 2)
+    a = np.repeat(a, 256, 1) + np.random.default_rng(4).normal(0, .006, (32, 256))
+    grey = np.round(np.clip(a, 0, 1) * 255).astype(np.uint8)
+    return Image.fromarray(np.dstack([grey] * 3 + [np.full_like(grey, 255)]))
+
+
+def castmist():
+    """threads of smoke that cross each other; every wave goes a whole number of times into the width"""
+    w, h = 512, 32
+    rng = np.random.default_rng(9)
+    y, x = np.mgrid[0:h, 0:w].astype(float)
+    turn = 2 * np.pi * x / w
+    a = np.zeros((h, w))
+    for i in range(6):
+        n, m = rng.integers(2, 5), rng.integers(5, 9)
+        p, q, s = rng.uniform(0, 6.3, 3)
+        line = h / 2 + 8.5 * np.sin(turn * n + p) + 3.2 * np.sin(turn * m + q)
+        force = .5 + .5 * np.sin(turn * rng.integers(1, 4) + s)
+        d = y - line
+        a += force * (.55 * np.exp(-(d / 1.0) ** 2) + .20 * np.exp(-(d / 4.5) ** 2))
+    a = np.clip(a, 0, 1) * np.clip(np.minimum(y, h - 1 - y) / 3, 0, 1)
+    out = np.zeros((h, w, 4), np.uint8)
+    cold, white = np.array(P.at("fae", .42)), np.array((236, 246, 255))
+    out[..., :3] = cold + (white - cold) * np.clip(a * 1.3 - .2, 0, 1)[..., None]
+    out[..., 3] = np.round(a * 255)
+    return Image.fromarray(out)
+
+
 def halo():
     cv = Canvas(256, 256)
     o, r = 127.5, 66.0  # the stem lies on the outer edge of the ring (64.5): no landscape between them
@@ -209,10 +257,12 @@ def dialog():
 
 
 def main():
-    for name, make in (("Corner", corner), ("Moon", moon), ("Halo", halo), ("Bud", bud), ("Twig", twig)):
+    for name, make in (("Corner", corner), ("Moon", moon), ("Halo", halo), ("Bud", bud), ("Twig", twig), ("Tip", tip)):
         cv, fx = make()
         cv.image(P).save(os.path.join(mm.OUT, "Decor%s.png" % name))
         fx.save(os.path.join(mm.OUT, "Decor%sFx.png" % name))
+    castfill().save(os.path.join(mm.OUT, "CastFill.png"))
+    castmist().save(os.path.join(mm.OUT, "CastMist.png"))
     for kind in ("Thin", "Thick", "Frames"):
         edge(kind).save(os.path.join(mm.OUT, "Edge-FlareUI-%s.tga" % kind))
     tipedge().save(os.path.join(mm.OUT, "Edge-Tip.tga"))

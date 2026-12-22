@@ -34,6 +34,7 @@ Smoke drifts in the volutes, and light climbs in the ornaments. Recorded in the 
 - **Windows**: silver border, night sky title and a forest in the background. The parchment of quests and letters stays light, so dark text stays readable.
 - **Tooltips**: night blue, with a border that takes the color of the item's rarity.
 - **Action bars**: silver volutes in place of the gryphons, and a silver frame on each button.
+- **Cast bar**: moonlit filling with drifting smoke, for spells, the hearthstone and crafting. On the game's own bar and on FlareUI's.
 - **Font**: based on Inter, larger, with I, l and 1 that look different. Latin and Cyrillic alphabets.
 - **Text colors**: yellow, orange and copper become blues. Class colors, red and item rarity colors stay.
 - **Low mana glow**: if you use HealKit, its blue screen edges become moonlit magic.
@@ -103,6 +104,7 @@ Sylve ajoute seulement des images par-dessus le métal du jeu. Il ne déplace, n
 - **Fenêtres** : bordure d'argent, titre en ciel de nuit et forêt en arrière-plan. Le parchemin des quêtes et des lettres reste clair, pour que le texte foncé reste lisible.
 - **Infobulles** : bleu nuit, avec une bordure à la couleur de rareté de l'objet.
 - **Barres d'action** : volutes d'argent à la place des griffons, et un cadre d'argent sur chaque bouton.
+- **Barre d'incantation** : remplissage clair de lune et fumée qui dérive, pour les sorts, la pierre de foyer et l'artisanat. Sur la barre du jeu et sur celle de FlareUI.
 - **Police** : tirée d'Inter, plus grande, avec I, l et 1 bien différents. Alphabets latin et cyrillique.
 - **Couleurs du texte** : le jaune, l'orange et le cuivre deviennent des bleus. Les couleurs de classe, le rouge et les couleurs de rareté des objets restent.
 - **Halo de mana basse** : si tu utilises HealKit, ses bords d'écran bleus deviennent une magie lunaire.

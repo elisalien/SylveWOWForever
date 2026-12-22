@@ -20,3 +20,4 @@ Windows.lua
 Tooltips.lua
 Colors.lua
 Addons.lua
+Cast.lua
