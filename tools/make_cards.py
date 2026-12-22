@@ -2,7 +2,7 @@
 
     python tools/make_cards.py
 
-banner.jpg, windows_*.jpg, cast_*.gif and anim_portrait.gif are not captures: they are drawn with the pictures of the addon,
+banner.jpg, social.jpg, windows_*.jpg, cast_*.gif and anim_portrait.gif are not captures: they are drawn with the pictures of the addon,
 enlarged by whole numbers, and with its animations. The drawing itself is the one of make_reel.py. Needs captures/target.png for
 the face in the portrait.
 """
@@ -49,6 +49,18 @@ def banner():
     reel.volute(im, 24, 170, 2, 2.0)
     reel.volute(im, 1600 - 24 - 512, 170, 2, 2.0, True)
     small(im).save(os.path.join(OUT, "banner.jpg"), quality=92)
+
+
+def social():
+    """the picture that other sites show with a link to the repository: 1280 x 640"""
+    im = canvas(1280, 640)
+    reel.add(im, reel.halo(600, .6), 640 - 600, 300 - 600, .8)
+    reel.add(im, reel.seal(), 640 - reel.SEAL / 2, 300 - reel.SEAL / 2, .4)
+    reel.ornament(im, "DecorMoon", 3, "tl", 640 - 64 * 3, 30, 1.6)
+    reel.write(im, "Sylve", 160, 150, x=640)
+    reel.write(im, "Interface theme for World of Warcraft: Forever", 340, 36, SKY, x=640, head=False)
+    reel.base(im, 2.0, 400, 1)
+    small(im).save(os.path.join(OUT, "social.jpg"), quality=92)
 
 
 def windows(lang):
@@ -104,6 +116,8 @@ def film(job):
 def work(job):
     if job[0] == "banner":
         banner()
+    elif job[0] == "social":
+        social()
     elif job[0] == "windows":
         windows(job[1])
     else:
@@ -113,5 +127,5 @@ def work(job):
 if __name__ == "__main__":
     # one process for each: the sizes of the pictures are kept with what make_reel.py remembers
     with Pool(6, maxtasksperchild=1) as pool:
-        pool.map(work, [("banner",), ("windows", "en"), ("windows", "fr"), ("cast_en", "cast", "en"), ("cast_fr", "cast", "fr"),
+        pool.map(work, [("banner",), ("social",), ("windows", "en"), ("windows", "fr"), ("cast_en", "cast", "en"), ("cast_fr", "cast", "fr"),
                         ("anim_portrait", "portrait", "")], 1)
