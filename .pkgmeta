@@ -1,0 +1,53 @@
+package-as: Sylve
+
+manual-changelog:
+  filename: CHANGELOG.md
+  markup-type: markdown
+
+# Read by the BigWigs packager and by tools/build_zip.py. Files whose name starts with a dot are always left out.
+ignore:
+  - tools
+  - Aseprite
+  - dist
+  - sauvegarde-reglages
+  - v1
+  - v2
+  - v3
+  - "animation.gif"
+  - "en-jeu.gif"
+  - "mana.gif"
+  - "apercu-*.png"
+  - "en-jeu.png"
+  - "palettes.png"
+  - "police.png"
+  - "preview.png"
+  # the palettes that the addon does not use: only feerie is loaded
+  - "Media/*_automne.png"
+  - "Media/*_crepuscule.png"
+  - "Media/*_hiver.png"
+  - "Media/*_lune.png"
+  - "Media/*_sousbois.png"
+  # pictures of the earlier versions
+  - "Media/Bar.png"
+  - "Media/Branch.png"
+  - "Media/EdgeBranch.png"
+  - "Media/Glow.png"
+  - "Media/Canopy_*.png"
+  - "Media/Crest_*.png"
+  - "Media/CrestFx_*.png"
+  - "Media/Dust?_*.png"
+  - "Media/EdgeWood_*.png"
+  - "Media/Fern_*.png"
+  - "Media/Firefly_*.png"
+  - "Media/Flowers_*.png"
+  - "Media/Glint?_*.png"
+  - "Media/Lantern_*.png"
+  - "Media/Mushrooms_*.png"
+  - "Media/Panel_*.png"
+  - "Media/Rays_*.png"
+  - "Media/Sparkle_*.png"
+  - "Media/Swirl_*.png"
+  - "Media/Tree_*.png"
+  - "Media/Vine_*.png"
+  - "Media/Water_*.png"
+  - "Media/Window_*.png"

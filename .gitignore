@@ -1,0 +1,16 @@
+# personal settings backups and old versions: never published
+/sauvegarde-reglages/
+/v1/
+/v2/
+/v3/
+
+# mock-ups drawn by tools/, and captures that show character names
+/*.gif
+/*.png
+
+# builds
+/dist/
+/.release/
+.env
+__pycache__/
+*.pyc

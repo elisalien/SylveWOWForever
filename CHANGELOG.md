@@ -1,0 +1,12 @@
+# Changelog
+
+## 0.6.0-beta
+
+First public version, for World of Warcraft: Forever.
+
+- Windows, tooltips and action bars in moonlit silver, with a night sky title and small animated ornaments.
+- An easier and larger text font, based on Inter: `/sylve size 0` to `6`.
+- The low mana glow of HealKit redrawn as moonlit magic, if you use HealKit.
+- Matches FlareUI, Bartender4, Baganator and other addons that draw with the game's borders.
+- Every part can be turned off: `/sylve font`, `bar`, `windows`, `tooltips`, `addons`, `colors`.
+- Fixed: an error at login stopped the tooltip module halfway. Some tooltips kept the game's border, and the color of the item's rarity was missing.
