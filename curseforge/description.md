@@ -1,0 +1,82 @@
+<!-- Name: Sylve -->
+<!-- Summary: Enchanted forest theme for windows, tooltips and action bars in moonlit silver, with an easier font. -->
+
+# Sylve
+
+**An enchanted forest theme for World of Warcraft: Forever.** Night blue windows, thin silver borders, small arabesques where light climbs slowly, and a font that is easier to read.
+
+Sylve only adds pictures over the game's metal. It does not move, resize or replace your frames.
+
+## What it changes
+
+- **Windows**: silver border, night sky title and a forest in the background. The parchment of quests and letters stays light, so dark text stays readable.
+- **Tooltips**: night blue, with a border that takes the color of the item's rarity.
+- **Action bars**: silver volutes in place of the gryphons, and a silver frame on each button.
+- **Font**: based on Inter, larger, with I, l and 1 that look different. Latin and Cyrillic alphabets.
+- **Text colors**: yellow, orange and copper become blues. Class colors, red and item rarity colors stay.
+- **Low mana glow**: if you use HealKit, its blue screen edges become moonlit magic.
+
+## Other addons
+
+None is required. Sylve has specific support for FlareUI, HealKit, Bartender4, Baganator and Mastercraft. Many other addons that draw with the game's standard borders change too. Their files and settings are not touched.
+
+If MochiKawaii already dresses the windows, Sylve leaves them alone.
+
+## Commands
+
+Everything is on by default. Messages are in English and French.
+
+| Command | Effect |
+| --- | --- |
+| `/sylve` | shows the help |
+| `/sylve size 0` to `6` | makes the text larger |
+| `/sylve font` | turns the font on or off |
+| `/sylve windows`, `tooltips`, `bar`, `addons`, `colors` | turns one part on or off, then type `/reload` |
+| `/sylve mana` | shows the low mana glow (needs HealKit) |
+
+## Good to know
+
+- This is a beta, for World of Warcraft: Forever only (1.60.1).
+- To report a problem, give the error message and the list of your addons.
+- The font is a modified and renamed Inter, under the SIL Open Font License 1.1.
+
+---
+
+# Sylve (français)
+
+**Un thème de forêt enchantée pour World of Warcraft: Forever.** Fenêtres bleu nuit, fines bordures d'argent, petites arabesques où la lumière monte lentement, et une police plus facile à lire.
+
+Sylve ajoute seulement des images par-dessus le métal du jeu. Il ne déplace, ne redimensionne et ne remplace aucun cadre.
+
+## Ce qui change
+
+- **Fenêtres** : bordure d'argent, titre en ciel de nuit et forêt en arrière-plan. Le parchemin des quêtes et des lettres reste clair, pour que le texte foncé reste lisible.
+- **Infobulles** : bleu nuit, avec une bordure à la couleur de rareté de l'objet.
+- **Barres d'action** : volutes d'argent à la place des griffons, et un cadre d'argent sur chaque bouton.
+- **Police** : tirée d'Inter, plus grande, avec I, l et 1 bien différents. Alphabets latin et cyrillique.
+- **Couleurs du texte** : le jaune, l'orange et le cuivre deviennent des bleus. Les couleurs de classe, le rouge et les couleurs de rareté des objets restent.
+- **Halo de mana basse** : si tu utilises HealKit, ses bords d'écran bleus deviennent une magie lunaire.
+
+## Autres addons
+
+Aucun n'est obligatoire. Sylve gère spécialement FlareUI, HealKit, Bartender4, Baganator et Mastercraft. Beaucoup d'autres addons qui utilisent les bordures standard du jeu changent aussi. Leurs fichiers et leurs réglages ne sont pas touchés.
+
+Si MochiKawaii habille déjà les fenêtres, Sylve les laisse tranquilles.
+
+## Commandes
+
+Tout est activé par défaut. Les messages sont en anglais et en français.
+
+| Commande | Effet |
+| --- | --- |
+| `/sylve` | affiche l'aide |
+| `/sylve taille 0` à `6` | agrandit le texte |
+| `/sylve police` | active ou coupe la police |
+| `/sylve fenetres`, `infobulles`, `barre`, `addons`, `couleurs` | active ou coupe une partie, puis tape `/reload` |
+| `/sylve mana` | montre le halo de mana basse (avec HealKit) |
+
+## Bon à savoir
+
+- C'est une bêta, seulement pour World of Warcraft: Forever (1.60.1).
+- Pour signaler un problème, donne le message d'erreur et la liste de tes addons.
+- La police est une version modifiée et renommée d'Inter, sous licence SIL Open Font License 1.1.

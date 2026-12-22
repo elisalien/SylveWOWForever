@@ -9,6 +9,7 @@ ignore:
   - tools
   - Aseprite
   - dist
+  - curseforge
   - sauvegarde-reglages
   - v1
   - v2

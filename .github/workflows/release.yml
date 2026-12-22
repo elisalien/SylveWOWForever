@@ -1,0 +1,35 @@
+# A tag such as 0.6.0-beta builds the zip and sends it to CurseForge and to the GitHub releases.
+# Needs the secret CF_API_TOKEN, and "## X-Curse-Project-ID" in Sylve.toc.
+name: release
+
+on:
+  push:
+    tags:
+      - "[0-9]*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Check that the tag, the TOC and the changelog name the same version
+        run: |
+          version=$(sed -n 's/^## Version: *//p' Sylve.toc | tr -d '\r')
+          test "$version" = "$GITHUB_REF_NAME" || { echo "Sylve.toc says $version"; exit 1; }
+          tr -d '\r' < CHANGELOG.md | grep -qxF "## $version" || { echo "$version is not in CHANGELOG.md"; exit 1; }
+          grep -q '^## X-Curse-Project-ID: *[0-9]' Sylve.toc || { echo "no X-Curse-Project-ID in Sylve.toc"; exit 1; }
+
+      - name: Check that the package is complete
+        run: python3 tools/build_zip.py
+
+      # v2.7.0, by its commit: this step receives the CurseForge token
+      - uses: BigWigsMods/packager@01e8631a69c69d7654c788d152630d5fed9e3812
+        env:
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+          GH_API_TOKEN: ${{ secrets.GITHUB_TOKEN }}
