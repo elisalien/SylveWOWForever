@@ -13,7 +13,7 @@
 ## Install
 
 - **CurseForge**: [Sylve - Mystical theme](https://www.curseforge.com/wow/addons/sylve-mystical-theme) (new project: the page opens once a moderator has approved it).
-- **By hand**: take `Sylve-0.6.0-beta.zip` in the [releases](https://github.com/elisalien/SylveWOWForever/releases), and put its `Sylve` folder in `World of Warcraft/_forever_/Interface/AddOns`. The green "Code" button gives the sources, not the addon ready to install.
+- **By hand**: take the `Sylve-…-forever.zip` file of the last version in the [releases](https://github.com/elisalien/SylveWOWForever/releases), and put its `Sylve` folder in `World of Warcraft/_forever_/Interface/AddOns`. The green "Code" button gives the sources, not the addon ready to install.
 
 ## How it works
 
