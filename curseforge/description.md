@@ -5,7 +5,25 @@
 
 **An enchanted forest theme for World of Warcraft: Forever.** Night blue windows, thin silver borders, small arabesques where light climbs slowly, and a font that is easier to read.
 
+![The game with Sylve, FlareUI and HealKit](https://raw.githubusercontent.com/elisalien/SylveWOWForever/main/curseforge/images/overview_en.jpg)
+
+*Real screen, with FlareUI and HealKit. Names and places are hidden.*
+
+## How it works
+
 Sylve only adds pictures over the game's metal. It does not move, resize or replace your frames.
+
+![How it works: the window of the game, the metal made transparent, the pictures of Sylve](https://raw.githubusercontent.com/elisalien/SylveWOWForever/main/curseforge/images/how_en.png)
+
+## It moves, slowly
+
+Smoke drifts in the volutes, and light climbs in the ornaments. Recorded in the game:
+
+![Smoke in the volutes of the action bars](https://raw.githubusercontent.com/elisalien/SylveWOWForever/main/curseforge/images/anim_bars.gif)
+
+![Light in the ornaments of the chat, with FlareUI](https://raw.githubusercontent.com/elisalien/SylveWOWForever/main/curseforge/images/anim_ornaments.gif)
+
+![Light in the vine round a portrait, with HealKit](https://raw.githubusercontent.com/elisalien/SylveWOWForever/main/curseforge/images/anim_portrait.gif)
 
 ## What it changes
 
@@ -23,6 +41,8 @@ None is required. Sylve has specific support for FlareUI, HealKit, Bartender4, B
 If MochiKawaii already dresses the windows, Sylve leaves them alone.
 
 ## Commands
+
+![The six parts and their commands](https://raw.githubusercontent.com/elisalien/SylveWOWForever/main/curseforge/images/parts_en.png)
 
 Everything is on by default. Messages are in English and French.
 
@@ -46,7 +66,15 @@ Everything is on by default. Messages are in English and French.
 
 **Un thème de forêt enchantée pour World of Warcraft: Forever.** Fenêtres bleu nuit, fines bordures d'argent, petites arabesques où la lumière monte lentement, et une police plus facile à lire.
 
-Sylve ajoute seulement des images par-dessus le métal du jeu. Il ne déplace, ne redimensionne et ne remplace aucun cadre.
+![Le jeu avec Sylve, FlareUI et HealKit](https://raw.githubusercontent.com/elisalien/SylveWOWForever/main/curseforge/images/overview_fr.jpg)
+
+*Écran réel, avec FlareUI et HealKit. Les noms et les lieux sont masqués.*
+
+## Comment ça marche
+
+Sylve ajoute seulement des images par-dessus le métal du jeu. Il ne déplace, ne redimensionne et ne remplace aucun cadre. Les animations sont montrées plus haut, dans la partie en anglais.
+
+![Comment ça marche : la fenêtre du jeu, le métal transparent, les images de Sylve](https://raw.githubusercontent.com/elisalien/SylveWOWForever/main/curseforge/images/how_fr.png)
 
 ## Ce qui change
 
@@ -64,6 +92,8 @@ Aucun n'est obligatoire. Sylve gère spécialement FlareUI, HealKit, Bartender4,
 Si MochiKawaii habille déjà les fenêtres, Sylve les laisse tranquilles.
 
 ## Commandes
+
+![Les six parties et leurs commandes](https://raw.githubusercontent.com/elisalien/SylveWOWForever/main/curseforge/images/parts_fr.png)
 
 Tout est activé par défaut. Les messages sont en anglais et en français.
 
